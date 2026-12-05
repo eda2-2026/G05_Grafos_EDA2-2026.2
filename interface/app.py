@@ -102,6 +102,26 @@ col1.metric("Atrações cadastradas", grafo.quantidade_vertices())
 col2.metric("Conexões disponíveis", grafo.quantidade_arestas())
 col3.metric("Algoritmos disponíveis", 5)
 
+# Lista das atracoes cadastradas
+with st.expander("📍 Ver atrações cadastradas"):
+
+    tabela_atracoes = [
+        {
+            "ID": identificador,
+            "Atração": atracao["nome"],
+            "Categoria": atracao["categoria"].capitalize(),
+            "Tempo de visita (min)": atracao["tempo_visita"],
+            "Entrada (R$)": f"{atracao['custo']:.2f}"
+        }
+        for identificador, atracao in grafo.vertices.items()
+    ]
+
+    st.dataframe(
+        tabela_atracoes,
+        hide_index=True,
+        width="stretch"
+    )
+
 st.divider()
 
 
