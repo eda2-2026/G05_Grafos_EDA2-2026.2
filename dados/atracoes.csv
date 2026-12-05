@@ -1,0 +1,13 @@
+id,nome,categoria,tempo_visita,custo
+H,Hotel Central,hospedagem,0,0
+A,Museu Historico,museu,90,25
+B,Parque das Flores,parque,60,0
+C,Mirante da Cidade,mirante,45,0
+D,Jardim Botanico,parque,90,15
+E,Mercado Municipal,gastronomia,60,0
+F,Catedral Metropolitana,historico,40,0
+G,Aquario Municipal,lazer,120,35
+I,Teatro Municipal,cultura,90,30
+J,Lago Azul,natureza,90,0
+K,Centro Cultural,cultura,60,10
+L,Zoologico,lazer,120,40
