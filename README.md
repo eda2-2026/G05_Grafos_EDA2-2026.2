@@ -4,12 +4,17 @@
 
 Planejador de roteiros turísticos que usa **algoritmos de grafos** para encontrar caminhos entre atrações de uma cidade. Cada atração é um **vértice** e cada ligação entre duas atrações é uma **aresta não direcionada**, com dois pesos: **distância (km)** e **tempo de deslocamento (min)**.
 
-## Integrantes
+## Interface
 
-| Nome | Matrícula |
-|---|---|
-| Beatriz | |
-| | |
+### Tela inicial
+![Tela inicial](docs/img/tela_inicial.png)
+
+### Menor caminho com Dijkstra
+![Resultado do Dijkstra](docs/img/resultado_dijkstra.png)
+
+### Roteiro com o Caixeiro Viajante (TSP)
+![Resultado do TSP](docs/img/resultado_tsp.png)
+
 
 ## Algoritmos implementados
 
@@ -98,3 +103,26 @@ python -m unittest discover -s testes -t .
 ## Dados
 
 As atrações e conexões ficam em `dados/`. Para adicionar uma nova atração, inclua uma linha em `atracoes.csv` e as ligações dela em `conexoes.csv`. O grafo é montado automaticamente a partir desses arquivos.
+
+<div align="center">
+
+## Membros da Equipe
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Beatriz-ge">
+        <img src="https://avatars.githubusercontent.com/u/129804255?v=4" width="120" alt="Beatriz Lins"><br>
+        <sub><b>Beatriz Lins - 222021844</b></sub>
+      </a>
+    </td>
+    <td align="center">
+      <a href="https://github.com/dudaa28">
+        <img src="https://avatars.githubusercontent.com/u/164348330?v=4" width="120" alt="Maria Eduarda"><br>
+        <sub><b>Maria Eduarda - 222037577</b></sub>
+      </a>
+    </td>
+  </tr>
+</table>
+
+</div>
