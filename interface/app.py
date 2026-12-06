@@ -62,13 +62,28 @@ def calcular_metricas(caminho):
     return distancia, tempo
 
 
-def exibir_resultado(caminho, distancia, tempo, criterio=None):
+def formatar_duracao(minutos):
+    horas, resto = divmod(int(round(minutos)), 60)
+
+    if horas == 0:
+        return f"{resto} min"
+
+    return f"{horas}h {resto:02d}min"
+
+
+def exibir_resultado(caminho, distancia, tempo, criterio=None, paradas=None):
     st.success("Roteiro encontrado!")
 
     st.subheader("Seu roteiro")
 
     for i, identificador in enumerate(caminho):
-        st.write(f"**{i + 1}.** {nome_atracao(identificador)}")
+        texto = f"**{i + 1}.** {nome_atracao(identificador)}"
+
+        # No TSP, destaca as atracoes que o turista escolheu visitar
+        if paradas and identificador in paradas:
+            texto += " 📍 *visita*"
+
+        st.write(texto)
 
     st.divider()
 
@@ -80,6 +95,36 @@ def exibir_resultado(caminho, distancia, tempo, criterio=None):
 
     if criterio:
         st.caption(f"Critério de otimização: {criterio.capitalize()}")
+
+
+def exibir_resumo_passeio(atracoes, tempo_deslocamento):
+    # Considera apenas as atracoes escolhidas, nao as que o roteiro so atravessa
+    tempo_visitas = sum(
+        grafo.vertices[identificador]["tempo_visita"]
+        for identificador in atracoes
+    )
+
+    custo_entradas = sum(
+        grafo.vertices[identificador]["custo"]
+        for identificador in atracoes
+    )
+
+    st.subheader("Resumo do passeio")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Tempo nas atrações", formatar_duracao(tempo_visitas))
+    col2.metric(
+        "Duração total do passeio",
+        formatar_duracao(tempo_deslocamento + tempo_visitas)
+    )
+    col3.metric("Custo das entradas", f"R$ {custo_entradas:.2f}")
+
+    st.caption(
+        "Duração total = tempo de deslocamento + tempo de visita nas "
+        "atrações escolhidas (📍). As atrações por onde o roteiro apenas "
+        "passa não entram no tempo de visita nem no custo."
+    )
 
 
 # --------------------------------------------------
@@ -267,7 +312,17 @@ if calcular:
                 if resultado:
                     caminho = resultado["caminho"]
                     distancia, tempo = calcular_metricas(caminho)
-                    exibir_resultado(caminho, distancia, tempo, criterio)
+                    exibir_resultado(
+                        caminho,
+                        distancia,
+                        tempo,
+                        criterio,
+                        paradas=atracoes
+                    )
+
+                    st.divider()
+
+                    exibir_resumo_passeio(atracoes, tempo)
 
                 else:
                     st.warning("Não foi possível construir um roteiro válido.")
