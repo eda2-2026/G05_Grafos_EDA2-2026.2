@@ -6,6 +6,9 @@ from src.floyd_warshall import floyd_warshall, reconstruir_caminho
 from src.tsp import tsp
 
 
+# O TSP testa todas as ordens de visita (n!), entao o tempo cresce muito rapido
+MAXIMO_ATRACOES_TSP = 8
+
 def exibir_menu():
     print("\n" + "=" * 45)
     print("          TURISTA INTELIGENTE")
@@ -178,6 +181,17 @@ def criar_roteiro(grafo):
         for id_atracao in entrada.split(",")
         if id_atracao.strip()
     ]
+
+    if not atracoes:
+        print("\nInforme pelo menos uma atracao para visitar.")
+        return
+
+    if len(atracoes) > MAXIMO_ATRACOES_TSP:
+        print(
+            f"\nEscolha no maximo {MAXIMO_ATRACOES_TSP} atracoes. "
+            "O TSP testa todas as ordens de visita e ficaria muito lento."
+        )
+        return
 
     criterio = escolher_criterio()
 

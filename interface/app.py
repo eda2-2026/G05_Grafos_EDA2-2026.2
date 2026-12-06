@@ -183,6 +183,10 @@ nomes = {
     for identificador in identificadores
 }
 
+# O TSP testa todas as ordens de visita (n!), entao o tempo cresce muito rapido:
+# 8 atracoes = 40.320 ordens; 11 atracoes = quase 40 milhoes
+MAXIMO_ATRACOES_TSP = 8
+
 algoritmos = [
     "Busca em Largura (BFS)",
     "Busca em Profundidade (DFS)",
@@ -217,7 +221,14 @@ with st.form("formulario_roteiro"):
         atracoes = st.multiselect(
             "Quais atrações deseja visitar?",
             options=[x for x in identificadores if x != origem],
-            format_func=lambda x: nomes[x]
+            format_func=lambda x: nomes[x],
+            max_selections=MAXIMO_ATRACOES_TSP
+        )
+
+        st.caption(
+            f"Escolha até {MAXIMO_ATRACOES_TSP} atrações. O Caixeiro Viajante "
+            "testa todas as ordens de visita possíveis, e esse número cresce "
+            "muito rápido (fatorial)."
         )
 
     else:
