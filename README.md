@@ -4,6 +4,9 @@
 
 Planejador de roteiros turísticos que usa **algoritmos de grafos** para encontrar caminhos entre atrações de uma cidade. Cada atração é um **vértice** e cada ligação entre duas atrações é uma **aresta não direcionada**, com dois pesos: **distância (km)** e **tempo de deslocamento (min)**.
 
+#### Link Video: https://youtu.be/xLiYAq9pdRk
+
+
 ## Interface
 
 ### Tela inicial
